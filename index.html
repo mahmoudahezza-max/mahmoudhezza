@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mahmoud Hezza AI | مساعد م. محمود حزه الذكي</title>
+<meta name="description" content="اسأل أي حاجة عن م. محمود حزه — مساعد ذكي يعرف كل حاجة عنه. Ask anything about Eng. Mahmoud Hezza.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Tajawal:wght@400;500;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<style>
+:root{--navy:#06307f;--blue:#0a4fd6;--sky:#1e90ff;--gold:#f5b63f;--ink:#0b1d3a;--muted:#5b6b85;--bg:#f7fbff;--card:rgba(255,255,255,.82)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Tajawal","Inter",sans-serif;color:var(--ink);line-height:1.7;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;overflow-x:hidden;
+background:radial-gradient(90% 55% at 70% 0%,#d6e8ff 0%,transparent 70%),repeating-linear-gradient(105deg,transparent 0 120px,rgba(255,255,255,.32) 120px 175px,transparent 175px 330px),linear-gradient(180deg,#f7faff 0%,#eaf2fe 45%,#d9e8fd 72%,#c9dcfa 100%)}
+html[lang=ar] .en,html[lang=en] .ar{display:none!important}
+/* soft sea blobs */
+.blob{position:fixed;border-radius:50%;filter:blur(70px);opacity:.5;z-index:0;pointer-events:none;animation:float 14s ease-in-out infinite}
+.b1{width:420px;height:420px;background:#9cc6ff;top:-120px;inset-inline-start:-100px}
+.b2{width:360px;height:360px;background:#bfe0ff;bottom:6%;inset-inline-end:-90px;animation-delay:-6s}
+@keyframes float{50%{transform:translateY(-18px)}}
+/* top bar */
+.topbar{position:relative;z-index:5;display:flex;align-items:center;gap:16px;padding:16px 6%;background:rgba(255,255,255,.65);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(6,48,127,.1)}
+.brand{display:flex;align-items:center;gap:12px;flex:1;min-width:0}
+.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#06307f,#0a4fd6);color:#fff;display:grid;place-items:center;font-family:"Archivo Black",sans-serif;font-size:19px;flex:none;box-shadow:0 8px 20px rgba(6,48,127,.3)}
+.brand .name{font-family:"Archivo Black",sans-serif;font-size:1.15rem;color:var(--navy);line-height:1.2;white-space:nowrap}
+.brand .name span{color:var(--blue)}
+.brand .sub{font-size:.82rem;color:var(--muted);line-height:1.3}
+.langs{display:flex;gap:6px}
+.toggle{border:1px solid rgba(6,48,127,.25);background:#fff;color:var(--navy);border-radius:999px;padding:7px 14px;cursor:pointer;font:inherit;font-weight:700;font-size:.85rem;transition:.2s}
+.toggle.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* hero line */
+.hero{position:relative;z-index:2;text-align:center;padding:38px 6% 8px}
+.hero h1{font-family:"Archivo Black",sans-serif;font-size:clamp(1.7rem,4.4vw,3.1rem);line-height:1.15;color:var(--navy)}
+.hero h1 span{color:var(--blue)}
+.hero p{margin-top:10px;color:var(--muted);font-size:clamp(.95rem,1.4vw,1.1rem);font-weight:500}
+.hero p b{color:var(--navy)}
+/* chat card */
+.wrap{position:relative;z-index:2;flex:1;display:flex;justify-content:center;padding:22px 5% 8px}
+.chat{width:min(860px,100%);height:min(640px,calc(100vh - 250px));min-height:480px;display:flex;flex-direction:column;overflow:hidden;background:var(--card);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.8);border-radius:26px;box-shadow:0 24px 60px -24px rgba(6,48,127,.35)}
+.chat-head{background:linear-gradient(135deg,#06307f,#0a4fd6);color:#fff;padding:14px 18px;display:flex;align-items:center;gap:12px}
+.chat-head .ava{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.16);display:grid;place-items:center;font-family:"Archivo Black",sans-serif;font-size:17px;flex:none}
+.chat-head .t{flex:1;min-width:0}
+.chat-head .t b{display:block;font-size:16px}
+.chat-head .t span{font-size:12.5px;opacity:.85}
+.chat-head .dot{width:10px;height:10px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 3px rgba(61,220,132,.3);flex:none}
+.chat-limit{padding:9px 18px;font-size:13px;font-weight:700;color:#5b6b85;background:rgba(224,165,38,.12);border-bottom:1px solid rgba(224,165,38,.25)}
+.chat-auth{padding:12px 18px;border-bottom:1px solid rgba(12,42,94,.08);background:rgba(255,255,255,.55)}
+#googleBtn{display:flex;justify-content:center}
+#chatUser{display:flex;align-items:center;gap:10px}
+#chatAvatar{width:32px;height:32px;border-radius:50%;object-fit:cover}
+#chatUserName{flex:1;font-weight:700;font-size:14px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#chatSignOut{border:1px solid rgba(29,95,224,.3);background:#fff;color:var(--blue);font-weight:700;font-size:12.5px;padding:7px 12px;border-radius:10px;cursor:pointer;font-family:inherit}
+#chatDash{width:100%;margin-top:10px;border:none;background:var(--blue);color:#fff;font-weight:700;font-size:14px;padding:10px 12px;border-radius:10px;cursor:pointer;font-family:inherit}
+.chat-msgs{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:85%;padding:11px 15px;border-radius:16px;font-size:15.5px;line-height:1.8;white-space:pre-wrap;word-break:break-word}
+.msg.bot{background:#eef3ff;color:var(--ink);border-start-start-radius:4px;align-self:flex-start}
+.msg.user{background:var(--blue);color:#fff;border-start-end-radius:4px;align-self:flex-end}
+.msg.sys{background:rgba(224,165,38,.14);color:#7a5210;align-self:center;font-size:13.5px;text-align:center}
+.msg.sys a{color:var(--blue);font-weight:700}
+.typing{font-size:13px;color:#8a98b4;padding:0 4px}
+.chat-input{display:flex;gap:8px;padding:14px;border-top:1px solid rgba(12,42,94,.1);background:rgba(255,255,255,.7)}
+.chat-input input{flex:1;font-family:inherit;font-size:15.5px;padding:12px 15px;border-radius:14px;border:1px solid rgba(29,95,224,.25);background:#fff;color:var(--ink);outline:none;min-width:0}
+.chat-input input:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(29,95,224,.12)}
+.chat-input button{border:none;background:var(--blue);color:#fff;font-weight:700;font-size:15px;padding:0 20px;border-radius:14px;cursor:pointer;font-family:inherit}
+.chat-input button:disabled{opacity:.5;cursor:default}
+.chat-input .mic-btn{background:#fff;color:var(--blue);border:1px solid rgba(29,95,224,.35);padding:0 13px;display:grid;place-items:center}
+.chat-input .mic-btn.recording{background:#b3261e;border-color:#b3261e;color:#fff;animation:micpulse 1.2s ease-in-out infinite}
+@keyframes micpulse{0%,100%{box-shadow:0 0 0 0 rgba(179,38,30,.45)}50%{box-shadow:0 0 0 8px rgba(179,38,30,0)}}
+/* waves footer */
+.waves{position:relative;z-index:1;margin-top:auto;line-height:0}
+.waves svg{display:block;width:100%;height:90px}
+footer{position:relative;z-index:2;text-align:center;padding:14px 6% 22px;color:var(--muted);font-size:.85rem}
+footer b{color:var(--navy)}
+@media (max-width:640px){
+  .brand .sub{display:none}
+  .brand .name{font-size:1rem}
+  .hero{padding-top:26px}
+  .chat{height:calc(100vh - 230px);min-height:420px;border-radius:20px}
+  .msg{max-width:92%}
+}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">MH</div>
+    <div>
+      <div class="name">Mahmoud Hezza <span>AI</span></div>
+      <div class="sub"><span class="ar">مساعد م. محمود حزه الذكي</span><span class="en">Eng. Mahmoud Hezza's AI assistant</span></div>
+    </div>
+  </div>
+  <div class="langs">
+    <button class="toggle on" data-lang="ar" type="button">العربية</button>
+    <button class="toggle" data-lang="en" type="button">English</button>
+  </div>
+</header>
+
+<section class="hero">
+  <h1><span class="ar">اسألني أي حاجة عن <span>م. محمود حزه</span></span><span class="en">Ask me anything about <span>Eng. Mahmoud Hezza</span></span></h1>
+  <p><span class="ar">مساعد ذكي يعرف كل حاجة عن <b>م. محمود حزه</b>، اسأل بالعربي أو بالإنجليزي، كتابة أو صوت.</span><span class="en">An AI assistant that knows everything about <b>Eng. Mahmoud Hezza</b>. Ask in Arabic or English, by typing or by voice.</span></p>
+</section>
+
+<main class="wrap">
+  <section class="chat" id="chatPanel" aria-label="Mahmoud Hezza AI chat">
+    <div class="chat-head">
+      <div class="ava">MH</div>
+      <div class="t"><b id="chatTitle">Mahmoud Hezza AI</b><span id="chatSub">مساعد م. محمود حزه الذكي</span></div>
+      <div class="dot" title="Online"></div>
+    </div>
+    <div class="chat-auth" id="chatAuth">
+      <div id="googleBtn"></div>
+      <div id="chatUser" style="display:none">
+        <img id="chatAvatar" alt="" width="32" height="32">
+        <span id="chatUserName"></span>
+        <button id="chatSignOut" type="button">تسجيل الخروج</button>
+      </div>
+      <button id="chatDash" type="button" style="display:none">لوحة التحكم</button>
+    </div>
+    <div class="chat-limit" id="chatLimit"></div>
+    <div class="chat-msgs" id="chatMsgs"></div>
+    <div class="chat-input">
+      <input id="chatText" type="text" maxlength="1000" autocomplete="off">
+      <button class="mic-btn" id="chatMic" type="button" aria-label="تسجيل صوتي" title="تسجيل صوتي">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+      </button>
+      <button id="chatSend" type="button">إرسال</button>
+    </div>
+  </section>
+</main>
+
+<div class="waves" aria-hidden="true">
+  <svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0 45 Q 180 10 360 45 T 720 45 T 1080 45 T 1440 45 V 90 H 0 Z" fill="#0a4fd6" opacity=".16"/><path d="M0 60 Q 180 30 360 60 T 720 60 T 1080 60 T 1440 60 V 90 H 0 Z" fill="#0a4fd6" opacity=".22"/><path d="M0 75 Q 180 50 360 75 T 720 75 T 1080 75 T 1440 75 V 90 H 0 Z" fill="#06307f" opacity=".28"/></svg>
+</div>
+<footer><span class="ar">صُنع بحب | <b>Mahmoud Hezza AI</b></span><span class="en">Made with care | <b>Mahmoud Hezza AI</b></span></footer>
+
+<script>
+(function(){
+  var API = "https://mahmoud-hezza-ai-chat.shipopt-calc.workers.dev";
+  var GOOGLE_CLIENT_ID = "479303717530-jsmngnpu2hd7jhsc8rbnarpugtnm1agr.apps.googleusercontent.com";
+  var ADMIN_EMAIL = "mahmoudahezza@gmail.com";
+  var TOKEN_KEY = "mahmoud_hezza_ai_google_token";
+  var T = {
+    ar: { title:"Mahmoud Hezza AI", sub:"مساعد م. محمود حزه الذكي", ph:"اكتب سؤالك هنا...", send:"إرسال", hello:"أهلاً بيك! أنا مساعد م. محمود حزه الذكي. اسألني أي حاجة عنه، عن شغله، عن خبرته، عن مشاريعه، وأنا أجاوبك.", signin:"سجّل دخولك بحساب جوجل عشان تقدر تستخدم المساعد (20 سؤال في اليوم).", signinAgain:"انتهت الجلسة، سجّل دخولك تاني بحساب جوجل.", toDash:"أهلاً بيك، جاري تحويلك للوحة التحكم...", dash:"لوحة التحكم", signOut:"تسجيل الخروج", left:function(n){ return n>0 ? ("ليك " + n + " من 20 سؤال النهاردة") : "خلصت أسئلتك النهاردة (20 سؤال)"; }, limit:"خلصت أسئلتك النهاردة (20 سؤال). تقدر ترجع بكرة.", typing:"بيكتب...", err:"حصلت مشكلة، جرّب تاني بعد شوية.", micStart:"تسجيل صوتي", micStop:"إيقاف التسجيل", micDenied:"المايك مقفول، فعّل إذن المايك من المتصفح وجرّب تاني.", micNoSpeech:"مسمّعتش حاجة، جرّب تتكلم تاني.", micError:"التسجيل الصوتي مش شغال في المتصفح ده، جرّب من كروم." },
+    en: { title:"Mahmoud Hezza AI", sub:"Eng. Mahmoud Hezza's AI assistant", ph:"Type your question here...", send:"Send", hello:"Hello! I am Eng. Mahmoud Hezza's AI assistant. Ask me anything about him, his work, his experience and his projects.", signin:"Sign in with your Google account to use the assistant (20 questions per day).", signinAgain:"Your session ended, please sign in with Google again.", toDash:"Welcome, taking you to the admin dashboard...", dash:"Admin dashboard", signOut:"Sign out", left:function(n){ return n>0 ? ("You have " + n + " of 20 questions left today") : "You have used your 20 questions for today"; }, limit:"You have used your 20 questions for today. Come back tomorrow.", typing:"Typing...", err:"Something went wrong, please try again in a bit.", micStart:"Voice input", micStop:"Stop recording", micDenied:"Microphone is blocked, allow microphone access in your browser and try again.", micNoSpeech:"I didn't hear anything, please try speaking again.", micError:"Voice input isn't working in this browser, try Chrome." }
+  };
+  function isAr(){ return (document.documentElement.lang || "ar").slice(0,2) === "ar"; }
+  function t(){ return isAr() ? T.ar : T.en; }
+  function getToken(){ return localStorage.getItem(TOKEN_KEY) || ""; }
+  function setToken(v){ if(v) localStorage.setItem(TOKEN_KEY, v); else localStorage.removeItem(TOKEN_KEY); }
+  function parseJwt(tok){
+    try{
+      var p = tok.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+      while(p.length % 4) p += "=";
+      return JSON.parse(atob(p));
+    }catch(e){ return null; }
+  }
+
+  var msgs = document.getElementById("chatMsgs"), input = document.getElementById("chatText"),
+      sendBtn = document.getElementById("chatSend"), limitEl = document.getElementById("chatLimit"),
+      micBtn = document.getElementById("chatMic"),
+      googleBtn = document.getElementById("googleBtn"), userBar = document.getElementById("chatUser"),
+      avatar = document.getElementById("chatAvatar"), userName = document.getElementById("chatUserName"),
+      signOutBtn = document.getElementById("chatSignOut"),
+      dashBtn = document.getElementById("chatDash"),
+      greeted = false, signedIn = false, isAdmin = false, remaining = 20;
+
+  // ---- voice input (Web Speech API; the browser asks for mic permission) ----
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var rec = null, recBase = "", recOn = false;
+  function micLang(){ return isAr() ? "ar-EG" : "en-US"; }
+  function setMicBtn(on){
+    recOn = on;
+    micBtn.classList.toggle("recording", on);
+    micBtn.title = on ? t().micStop : t().micStart;
+    micBtn.setAttribute("aria-label", on ? t().micStop : t().micStart);
+  }
+  function stopMic(){ if(rec){ try{ rec.stop(); }catch(e){} } }
+  function startMic(){
+    if(!SR || !signedIn || remaining <= 0) return;
+    if(recOn){ stopMic(); return; }
+    try{
+      rec = new SR();
+      rec.lang = micLang();
+      rec.interimResults = true;
+      rec.continuous = false;
+      rec.maxAlternatives = 1;
+      recBase = input.value ? input.value.replace(/\s+$/,"") + " " : "";
+      rec.onresult = function(ev){
+        var interim = "", finalTxt = "";
+        for(var i = ev.resultIndex; i < ev.results.length; i++){
+          if(ev.results[i].isFinal) finalTxt += ev.results[i][0].transcript;
+          else interim += ev.results[i][0].transcript;
+        }
+        input.value = (recBase + finalTxt + interim).slice(0, 1000);
+        if(finalTxt) recBase = input.value.replace(/\s+$/,"") + " ";
+      };
+      rec.onerror = function(ev){
+        setMicBtn(false);
+        if(ev.error === "not-allowed" || ev.error === "service-not-allowed") addMsg(t().micDenied, "sys");
+        else if(ev.error === "no-speech") addMsg(t().micNoSpeech, "sys");
+        else if(ev.error !== "aborted") addMsg(t().micError, "sys");
+      };
+      rec.onend = function(){ setMicBtn(false); };
+      rec.start();
+      setMicBtn(true);
+    }catch(e){ setMicBtn(false); addMsg(t().micError, "sys"); }
+  }
+
+  function renderStatic(){
+    var s = t();
+    document.getElementById("chatTitle").textContent = s.title;
+    document.getElementById("chatSub").textContent = s.sub;
+    input.placeholder = s.ph;
+    sendBtn.textContent = s.send;
+    signOutBtn.textContent = s.signOut;
+    dashBtn.textContent = s.dash;
+    if(!recOn){ micBtn.title = s.micStart; micBtn.setAttribute("aria-label", s.micStart); }
+    renderAuth();
+  }
+  function renderAuth(){
+    var s = t();
+    if(signedIn){
+      googleBtn.style.display = "none";
+      userBar.style.display = "flex";
+      dashBtn.style.display = isAdmin ? "block" : "none";
+      limitEl.textContent = s.left(remaining);
+      input.disabled = remaining <= 0; sendBtn.disabled = remaining <= 0; micBtn.disabled = remaining <= 0;
+    }else{
+      googleBtn.style.display = "block";
+      userBar.style.display = "none";
+      dashBtn.style.display = "none";
+      limitEl.textContent = s.signin;
+      input.disabled = true; sendBtn.disabled = true; micBtn.disabled = true;
+    }
+  }
+  function addMsg(text, cls){
+    var d = document.createElement("div"); d.className = "msg " + cls;
+    d.textContent = text; msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight; return d;
+  }
+  function addLimitMsg(){
+    var d = document.createElement("div"); d.className = "msg sys";
+    d.textContent = t().limit;
+    msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight;
+  }
+  function applyProfile(tok){
+    var p = parseJwt(tok);
+    if(p && p.name){ userName.textContent = p.name; }
+    if(p && p.picture){ avatar.src = p.picture; avatar.style.display = "block"; }
+    else { avatar.style.display = "none"; }
+  }
+  function onSignedIn(tok){
+    setToken(tok); signedIn = true; applyProfile(tok); renderAuth();
+    var p = parseJwt(tok);
+    isAdmin = !!(p && p.email && String(p.email).toLowerCase() === ADMIN_EMAIL);
+    if(isAdmin){
+      addMsg(t().toDash, "sys");
+      setTimeout(function(){ window.location.href = "admin.html"; }, 900);
+      return;
+    }
+    if(!greeted){ addMsg(t().hello, "bot"); greeted = true; }
+    refreshLimit();
+  }
+  function onSignedOut(msg){
+    setToken(""); signedIn = false; stopMic(); renderAuth();
+    if(msg) addMsg(msg, "sys");
+  }
+  async function refreshLimit(){
+    var tok = getToken();
+    if(!tok){ return; }
+    try{
+      var r = await fetch(API + "/limit", { headers: { "Authorization": "Bearer " + tok } });
+      if(r.status === 401){ onSignedOut(t().signinAgain); return; }
+      var j = await r.json();
+      if(typeof j.remaining === "number") remaining = j.remaining;
+    }catch(e){ /* keep last value */ }
+    renderAuth();
+  }
+  async function send(){
+    var text = input.value.trim();
+    if(!text || remaining <= 0 || !signedIn) return;
+    input.value = ""; input.disabled = true; sendBtn.disabled = true; micBtn.disabled = true; stopMic();
+    addMsg(text, "user");
+    var tp = document.createElement("div"); tp.className = "typing"; tp.textContent = t().typing; msgs.appendChild(tp); msgs.scrollTop = msgs.scrollHeight;
+    try{
+      var r = await fetch(API + "/chat", { method:"POST", headers:{"Content-Type":"application/json", "Authorization":"Bearer " + getToken()}, body: JSON.stringify({ message: text }) });
+      var j = await r.json();
+      tp.remove();
+      if(r.status === 401){ onSignedOut(t().signinAgain); }
+      else if(j.reply){ remaining = j.remaining; addMsg(j.reply, "bot"); }
+      else if(j.error === "limit"){ remaining = 0; addLimitMsg(); }
+      else { addMsg(t().err, "bot"); }
+    }catch(e){ tp.remove(); addMsg(t().err, "bot"); }
+    renderAuth();
+  }
+  sendBtn.addEventListener("click", send);
+  input.addEventListener("keydown", function(e){ if(e.key === "Enter") send(); });
+  micBtn.addEventListener("click", startMic);
+  if(!SR) micBtn.style.display = "none";
+  signOutBtn.addEventListener("click", function(){ onSignedOut(); });
+  dashBtn.addEventListener("click", function(){ window.open("admin.html", "_blank"); });
+  document.querySelectorAll("[data-lang]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var lang = b.getAttribute("data-lang");
+      document.documentElement.lang = lang;
+      document.documentElement.dir = (lang === "ar") ? "rtl" : "ltr";
+      document.querySelectorAll(".toggle").forEach(function(x){ x.classList.toggle("on", x === b); });
+      setTimeout(renderStatic, 50);
+    });
+  });
+  var googleReady = false;
+  function initGoogle(){
+    if(googleReady || signedIn) return;
+    if(!(window.google && google.accounts && google.accounts.id)){
+      setTimeout(initGoogle, 300);
+      return;
+    }
+    try{
+      google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, callback: function(resp){ if(resp && resp.credential) onSignedIn(resp.credential); } });
+      google.accounts.id.renderButton(googleBtn, { theme: "outline", size: "large", text: "signin_with", width: 280 });
+      googleReady = true;
+    }catch(e){ /* GIS failed: button stays hidden, sign-in message already shown */ }
+  }
+  // restore a previous session if the token is still valid
+  (function(){
+    var tok = getToken();
+    if(!tok) return;
+    var p = parseJwt(tok);
+    if(p && p.exp && p.exp * 1000 > Date.now()){ signedIn = true; isAdmin = !!(p.email && String(p.email).toLowerCase() === ADMIN_EMAIL); applyProfile(tok); }
+    else { setToken(""); }
+  })();
+  renderStatic();
+  if(signedIn){
+    if(!greeted){ addMsg(t().hello, "bot"); greeted = true; }
+    refreshLimit(); input.focus();
+  }else{
+    if(!greeted){ addMsg(t().signin, "sys"); greeted = true; }
+    initGoogle();
+  }
+})();
+</script>
+</body>
+</html>
