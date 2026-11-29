@@ -5,16 +5,35 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mahmoud Hezza AI | مساعد م. محمود حزه الذكي</title>
 <meta name="description" content="اسأل أي حاجة عن م. محمود حزه — مساعد ذكي يعرف كل حاجة عنه. Ask anything about Eng. Mahmoud Hezza.">
-  <link rel="icon" type="image/png" href="favicon.png">
-  <link rel="apple-touch-icon" href="favicon.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Tajawal:wght@400;500;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
 :root{--navy:#06307f;--blue:#0a4fd6;--sky:#1e90ff;--gold:#f5b63f;--ink:#0b1d3a;--muted:#5b6b85;--bg:#f7fbff;--card:rgba(255,255,255,.82)}
+[data-theme="dark"]{--navy:#8fb4ff;--blue:#5b9bff;--sky:#38bdf8;--gold:#f5b63f;--ink:#e9eff9;--muted:#9db0cc;--bg:#070d1d;--card:rgba(16,26,48,.88)}
+[data-theme="dark"] body{background:radial-gradient(90% 55% at 70% 0%,#12264d 0%,transparent 70%),repeating-linear-gradient(105deg,transparent 0 120px,rgba(255,255,255,.04) 120px 175px,transparent 175px 330px),linear-gradient(180deg,#0a1326 0%,#0a1730 45%,#0b1a38 72%,#0c1f42 100%)}
+[data-theme="dark"] .topbar{background:rgba(10,17,32,.72);border-bottom-color:rgba(255,255,255,.08)}
+[data-theme="dark"] .toggle{border-color:rgba(255,255,255,.25);background:#101b33;color:#dbe7ff}
+[data-theme="dark"] .toggle.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+[data-theme="dark"] .chat{background:var(--card);border-color:rgba(255,255,255,.1);box-shadow:0 24px 60px -24px rgba(0,0,0,.7)}
+[data-theme="dark"] .chat-limit{color:#f5c86e;background:rgba(224,165,38,.1);border-bottom-color:rgba(224,165,38,.2)}
+[data-theme="dark"] .chat-auth{background:rgba(255,255,255,.05);border-bottom-color:rgba(255,255,255,.08)}
+[data-theme="dark"] #chatUserName{color:var(--ink)}
+[data-theme="dark"] #chatSignOut{background:#101b33;color:#8fb4ff;border-color:rgba(143,180,255,.35)}
+[data-theme="dark"] .msg.bot{background:#16223c;color:var(--ink)}
+[data-theme="dark"] .msg.sys{background:rgba(224,165,38,.12);color:#e8c27a}
+[data-theme="dark"] .typing{color:#7d90b5}
+[data-theme="dark"] .chat-input{background:rgba(10,17,32,.8);border-top-color:rgba(255,255,255,.1)}
+[data-theme="dark"] .chat-input input{background:#0d1830;color:var(--ink);border-color:rgba(255,255,255,.15)}
+[data-theme="dark"] .chat-input .mic-btn{background:#0d1830;color:var(--blue);border-color:rgba(91,155,255,.4)}
+[data-theme="dark"] footer{color:var(--muted)}
+[data-theme="dark"] footer b{color:var(--navy)}
+[data-theme="dark"] .blob{opacity:.35}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:"Tajawal","Inter",sans-serif;color:var(--ink);line-height:1.7;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;overflow-x:hidden;
+body{font-family:"Cairo",sans-serif;color:var(--ink);line-height:1.7;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;overflow-x:hidden;
 background:radial-gradient(90% 55% at 70% 0%,#d6e8ff 0%,transparent 70%),repeating-linear-gradient(105deg,transparent 0 120px,rgba(255,255,255,.32) 120px 175px,transparent 175px 330px),linear-gradient(180deg,#f7faff 0%,#eaf2fe 45%,#d9e8fd 72%,#c9dcfa 100%)}
 html[lang=ar] .en,html[lang=en] .ar{display:none!important}
 /* soft sea blobs */
@@ -26,8 +45,8 @@ html[lang=ar] .en,html[lang=en] .ar{display:none!important}
 .topbar{position:relative;z-index:5;display:flex;align-items:center;gap:16px;padding:16px 6%;background:rgba(255,255,255,.65);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(6,48,127,.1)}
 .brand{display:flex;align-items:center;gap:12px;flex:1;min-width:0}
 .logo{width:46px;height:46px;border-radius:14px;overflow:hidden;flex:none;box-shadow:0 8px 20px rgba(6,48,127,.3)}
-  .logo img{width:100%;height:100%;object-fit:cover;display:block}
-.brand .name{font-family:"Archivo Black",sans-serif;font-size:1.15rem;color:var(--navy);line-height:1.2;white-space:nowrap}
+.logo img{width:100%;height:100%;object-fit:cover;display:block}
+.brand .name{font-family:"Cairo",sans-serif;font-weight:900;font-size:1.15rem;color:var(--navy);line-height:1.2;white-space:nowrap}
 .brand .name span{color:var(--blue)}
 .brand .sub{font-size:.82rem;color:var(--muted);line-height:1.3}
 .langs{display:flex;gap:6px}
@@ -35,7 +54,7 @@ html[lang=ar] .en,html[lang=en] .ar{display:none!important}
 .toggle.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 /* hero line */
 .hero{position:relative;z-index:2;text-align:center;padding:38px 6% 8px}
-.hero h1{font-family:"Archivo Black",sans-serif;font-size:clamp(1.7rem,4.4vw,3.1rem);line-height:1.15;color:var(--navy)}
+.hero h1{font-family:"Cairo",sans-serif;font-weight:900;font-size:clamp(1.7rem,4.4vw,3.1rem);line-height:1.15;color:var(--navy)}
 .hero h1 span{color:var(--blue)}
 .hero p{margin-top:10px;color:var(--muted);font-size:clamp(.95rem,1.4vw,1.1rem);font-weight:500}
 .hero p b{color:var(--navy)}
@@ -44,7 +63,7 @@ html[lang=ar] .en,html[lang=en] .ar{display:none!important}
 .chat{width:min(860px,100%);height:min(640px,calc(100vh - 250px));min-height:480px;display:flex;flex-direction:column;overflow:hidden;background:var(--card);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.8);border-radius:26px;box-shadow:0 24px 60px -24px rgba(6,48,127,.35)}
 .chat-head{background:linear-gradient(135deg,#06307f,#0a4fd6);color:#fff;padding:14px 18px;display:flex;align-items:center;gap:12px}
 .chat-head .ava{width:40px;height:40px;border-radius:12px;overflow:hidden;flex:none}
-  .chat-head .ava img{width:100%;height:100%;object-fit:cover;display:block}
+.chat-head .ava img{width:100%;height:100%;object-fit:cover;display:block}
 .chat-head .t{flex:1;min-width:0}
 .chat-head .t b{display:block;font-size:16px}
 .chat-head .t span{font-size:12.5px;opacity:.85}
@@ -98,6 +117,7 @@ footer b{color:var(--navy)}
     </div>
   </div>
   <div class="langs">
+    <button class="toggle" id="themeBtn" type="button" title="Dark mode">🌙</button>
     <button class="toggle on" data-lang="ar" type="button">العربية</button>
     <button class="toggle" data-lang="en" type="button">English</button>
   </div>
@@ -162,7 +182,6 @@ footer b{color:var(--navy)}
       return JSON.parse(atob(p));
     }catch(e){ return null; }
   }
-
   var msgs = document.getElementById("chatMsgs"), input = document.getElementById("chatText"),
       sendBtn = document.getElementById("chatSend"), limitEl = document.getElementById("chatLimit"),
       micBtn = document.getElementById("chatMic"),
@@ -171,6 +190,16 @@ footer b{color:var(--navy)}
       signOutBtn = document.getElementById("chatSignOut"),
       dashBtn = document.getElementById("chatDash"),
       greeted = false, signedIn = false, isAdmin = false, remaining = 20;
+
+  // ---- light / dark theme ----
+  var themeBtn = document.getElementById("themeBtn");
+  function applyTheme(mode){
+    document.documentElement.setAttribute("data-theme", mode);
+    try{ localStorage.setItem("mh_ai_theme", mode); }catch(e){}
+    if(themeBtn){ themeBtn.textContent = (mode === "dark") ? "☀️" : "🌙"; themeBtn.title = (mode === "dark") ? "Light mode" : "Dark mode"; }
+  }
+  (function(){ var saved = null; try{ saved = localStorage.getItem("mh_ai_theme"); }catch(e){} applyTheme(saved === "dark" ? "dark" : "light"); })();
+  if(themeBtn) themeBtn.addEventListener("click", function(){ applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark"); });
 
   // ---- voice input (Web Speech API; the browser asks for mic permission) ----
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -324,7 +353,7 @@ footer b{color:var(--navy)}
     }
     try{
       google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, callback: function(resp){ if(resp && resp.credential) onSignedIn(resp.credential); } });
-      google.accounts.id.renderButton(googleBtn, { theme: "outline", size: "large", text: "signin_with", width: 280 });
+      google.accounts.id.renderButton(googleBtn, { theme: (document.documentElement.getAttribute("data-theme") === "dark" ? "filled_black" : "outline"), size: "large", text: "signin_with", width: 280 });
       googleReady = true;
     }catch(e){ /* GIS failed: button stays hidden, sign-in message already shown */ }
   }
