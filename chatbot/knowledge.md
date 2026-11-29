@@ -169,13 +169,6 @@ verbatim into the Worker's KNOWLEDGE constant. When it changes, re-deploy the Wo
   - AI session around EGP 70.
   - "20-EGP session" low-cost initiative (from v2).
 
-## 6. SOLMARA (سولمارا)
-
-- General educational-course brand, planned to start with AutoCAD and AI and expand to other instructors and subjects.
-- Channels considered: Facebook, Instagram and others.
-- Visual direction: modern, flat, professional. Navy and gold. Preserve the older "S" concept, rounded-square structure and wave form.
-- Status: not confirmed as active. Username and final identity not finalized.
-
 ## 7. Nova Grow Agency
 
 - **Role:** Founder.
@@ -322,7 +315,6 @@ These differ across sources. Confirm before using in a CV, LinkedIn, website or 
 | AI course price | EGP 70 per session (v1); EGP 1,000–1,500 one-time (v3) | Reconfirm |
 | Course name | "AutoCAD in AI Era" (v2, v3) vs "AutoCAD in the AI Era" (v1, v4) | Pick one |
 | ShipOpt name | ShipOpt (v4) vs ShipOpt Calc (v1) | Pick one |
-| SOLMARA status | Brand explored (v1) | Confirm if active |
 | Nova Grow start date | Around 2023 or 2024 (v1) | Confirm |
 | Nova Grow results | 65%+ average sales increase (v1) | Document baseline and period, or remove |
 | Nova Grow pricing | EGP 14,000–25,000 per month (v3) | Reconfirm |
@@ -346,7 +338,7 @@ These differ across sources. Confirm before using in a CV, LinkedIn, website or 
 | Positioning | AI + Naval Architecture / Naval Architect and Marine Engineer |
 | Seminar | Innovative Predictive and Self-Healing Corrosion Management System |
 | Research | Ship Resistance Calculator; ML catamaran spacing; ShipOpt; acoustic drag study |
-| Businesses | MBM (مهندس بيساعد مهندس), Nova Grow Agency, SOLMARA (exploratory), هندسها (brand direction) |
+| Businesses | MBM (مهندس بيساعد مهندس), Nova Grow Agency, هندسها (brand direction) |
 | Community project | No Zero Days (NZD) |
 | Content channels | LinkedIn, Instagram, Facebook, TikTok, YouTube (أرشيف الكورة, anime concept) |
 | Primary platform | LinkedIn |
